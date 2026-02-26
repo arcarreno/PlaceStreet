@@ -1,0 +1,1487 @@
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.12);
+    --glass-bg-dark: rgba(30, 41, 59, 0.35);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --purple-main: #7c3aed;
+    --purple-dark: #6d28d9;
+    --purple-light: #8b5cf6;
+    --purple-glow: rgba(124, 58, 237, 0.4);
+    --side-panel-w: 280px;
+}
+
+.text-purple {
+    color: var(--purple-light) !important;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+    background: #0a0e17;
+    overflow: hidden;
+    color: #fff;
+    width: 100%;
+    height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ========== GLASS BASE ========== */
+.glass-panel-iphone {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--radius-lg);
+}
+
+.glass-panel-iphone *,
+.login-card *,
+.welcome-panel * {
+    font-weight: 700 !important;
+}
+
+.login-card,
+.welcome-panel {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-input {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #fff !important;
+    border-radius: var(--radius-sm) !important;
+    font-weight: 700 !important;
+    font-size: 0.85rem !important;
+    padding: 0.45rem 0.65rem !important;
+}
+
+.glass-input:focus {
+    border-color: var(--purple-light) !important;
+    box-shadow: 0 0 0 3px var(--purple-glow) !important;
+}
+
+.glass-input option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.glass-btn {
+    border-radius: var(--radius-md) !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+/* ========== LOGIN ========== */
+.login-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #0a0e17;
+}
+
+#earth-canvas-login {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.login-overlay {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+}
+
+.login-card {
+    width: 90%;
+    max-width: 340px;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+}
+
+.ai-title {
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--purple-light), #a78bfa, #c4b5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+}
+
+.login-subtitle {
+    color: rgba(139, 92, 246, 0.75);
+    font-size: 0.9rem;
+    font-weight: 500 !important;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.5), 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.btn-back-panel {
+    background: none;
+    border: none;
+    color: #fff;
+    font-weight: 700 !important;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 0.4rem 0;
+    transition: color 0.3s;
+}
+
+.btn-back-panel:hover {
+    color: var(--purple-light);
+}
+
+/* ========== WELCOME ========== */
+.welcome-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.welcome-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.welcome-panel {
+    position: relative;
+    z-index: 1;
+    max-width: 360px;
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    animation: panelEnter 0.4s ease-out;
+}
+
+@keyframes panelEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== APP CONTAINER ========== */
+#app-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========== PURPLE HEADER (compact) ========== */
+.app-header {
+    position: relative;
+    z-index: 50;
+    background: linear-gradient(135deg, var(--purple-main), var(--purple-dark));
+    padding: 0;
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(109, 40, 217, 0.4);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+}
+
+.header-greeting {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-welcome {
+    font-size: 0.65rem;
+    opacity: 0.8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500 !important;
+}
+
+.header-name {
+    font-size: 1.05rem;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px;
+}
+
+.btn-logout {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-weight: 700 !important;
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-logout:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* ========== MAP ========== */
+#map {
+    flex: 1;
+    position: relative;
+    z-index: 0;
+    min-height: 0;
+}
+
+/* ========== FLOATING TAB (right edge) ========== */
+.side-panel-tab {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 45;
+    background: linear-gradient(135deg, var(--purple-main), var(--purple-dark));
+    color: #fff;
+    padding: 12px 6px;
+    border-radius: 10px 0 0 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: -2px 0 12px rgba(124, 58, 237, 0.5);
+    transition: all 0.3s;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+}
+
+.side-panel-tab:hover {
+    padding-right: 10px;
+    box-shadow: -4px 0 20px rgba(124, 58, 237, 0.7);
+}
+
+.tab-icon {
+    font-size: 1.1rem;
+    writing-mode: horizontal-tb;
+}
+
+.tab-label {
+    font-size: 0.65rem;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.side-panel-tab.hidden {
+    display: none;
+}
+
+/* ========== SIDE PANEL (right) ========== */
+.side-panel-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.side-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--side-panel-w);
+    max-width: 85vw;
+    z-index: 60;
+    background: rgba(12, 8, 28, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid rgba(124, 58, 237, 0.3);
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.5);
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.side-panel.open {
+    transform: translateX(0);
+}
+
+.side-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+
+.side-panel-header h6 {
+    font-size: 0.85rem;
+    font-weight: 700 !important;
+    color: #fff;
+}
+
+.side-panel-close {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.side-panel-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.side-panel-nav {
+    display: flex;
+    gap: 2px;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.sp-nav-btn {
+    flex: 1;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 700 !important;
+    font-size: 0.6rem;
+    padding: 6px 3px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.sp-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.sp-nav-btn.active {
+    background: var(--purple-main);
+    color: #fff;
+    border-color: var(--purple-light);
+}
+
+.side-panel-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.sp-section {
+    display: none;
+}
+
+.sp-section.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ========== LABELS & BUTTONS ========== */
+.label-tech {
+    font-size: 0.65rem;
+    font-weight: 700 !important;
+    letter-spacing: 1.2px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+    display: block;
+}
+
+.neon-btn {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+    font-size: 0.78rem !important;
+    padding: 0.5rem 0.6rem !important;
+}
+
+.neon-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== STATS / DIAGNOSTICO ========== */
+.score-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid #f1c40f;
+    color: #d35400;
+    font-weight: 700;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    text-align: center;
+}
+
+.stat-item {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.stat-item small {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.65rem;
+}
+
+.stat-item div {
+    font-size: 0.9rem !important;
+}
+
+.context-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 16px;
+    font-size: 0.65rem;
+    font-weight: 700 !important;
+    margin-bottom: 3px;
+}
+
+.ctx-success {
+    background: rgba(46, 204, 113, 0.3);
+    color: #2ecc71;
+}
+
+.ctx-info {
+    background: rgba(52, 152, 219, 0.3);
+    color: #3498db;
+}
+
+.ctx-warning {
+    background: rgba(241, 196, 15, 0.3);
+    color: #f1c40f;
+}
+
+.ctx-danger {
+    background: rgba(231, 76, 60, 0.3);
+    color: #e74c3c;
+}
+
+/* ========== BEST POINT CARD ========== */
+.best-point-card {
+    background: rgba(46, 204, 113, 0.1);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.best-point-card h6 {
+    color: #2ecc71;
+    font-weight: 700 !important;
+}
+
+.best-score {
+    font-size: 1rem;
+    font-weight: 700 !important;
+    color: #2ecc71;
+    margin-bottom: 4px;
+}
+
+.best-details {
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.4;
+    font-size: 0.75rem;
+}
+
+/* ========== BOTTOM TABS ========== */
+.bottom-tabs {
+    position: fixed;
+    bottom: clamp(8px, 2vh, 16px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+}
+
+.tab-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 700 !important;
+    padding: 8px 22px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.8rem;
+}
+
+.tab-btn.active {
+    background: var(--purple-main);
+    color: #fff;
+    border-color: var(--purple-light);
+    box-shadow: 0 0 14px var(--purple-glow);
+}
+
+/* ========== ANALYTICS SHEET ========== */
+.analytics-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(10, 14, 23, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+.analytics-sheet.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.analytics-content {
+    padding: 2.5rem 1rem 4.5rem;
+}
+
+.analytics-content h4 {
+    font-weight: 700 !important;
+    color: #fff;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.btn-back-analytics {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 90;
+}
+
+/* ========== AI SUMMARY ========== */
+.ai-summary-section {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(139, 92, 246, 0.06));
+    border: 1px solid rgba(124, 58, 237, 0.25);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 1rem;
+}
+
+.ai-summary-title {
+    color: var(--purple-light);
+    font-weight: 700 !important;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.ai-summary-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    font-weight: 500 !important;
+}
+
+.ai-summary-text p {
+    margin-bottom: 6px;
+}
+
+.ai-summary-text strong {
+    color: var(--purple-light);
+}
+
+/* ========== CHARTS (compact responsive grid) ========== */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.chart-container {
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chart-container h6 {
+    color: #fff;
+    font-weight: 700 !important;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+}
+
+.chart-small {
+    max-height: 180px;
+    overflow: hidden;
+}
+
+.chart-small canvas {
+    max-height: 140px !important;
+    width: 100% !important;
+}
+
+.chart-container {
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+/* ========== COMPETITION TABLE ========== */
+.competencia-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+.competencia-table {
+    width: 100%;
+    min-width: 280px;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+}
+
+.competencia-table th,
+.competencia-table td {
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.competencia-table th {
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-weight: 700 !important;
+    font-size: 0.65rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.competencia-table td {
+    color: #fff;
+    font-weight: 500 !important;
+}
+
+.competencia-empty {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4) !important;
+    padding: 1rem !important;
+}
+
+.dist-badge {
+    background: rgba(52, 152, 219, 0.2);
+    color: #3498db;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 700 !important;
+}
+
+/* ========== ONBOARDING TUTORIAL ========== */
+.onboarding-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.onboarding-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.onboarding-card {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(145deg, rgba(30, 20, 60, 0.95), rgba(15, 10, 35, 0.98));
+    border: 1px solid rgba(124, 58, 237, 0.4);
+    border-radius: 20px;
+    max-width: 320px;
+    width: 100%;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 40px rgba(124, 58, 237, 0.15);
+    animation: panelEnter 0.5s ease-out;
+}
+
+.onboarding-step-indicator {
+    font-size: 0.7rem;
+    color: var(--purple-light);
+    font-weight: 700 !important;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.onboarding-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    color: var(--purple-light);
+}
+
+.onboarding-title {
+    font-size: 1.1rem;
+    font-weight: 700 !important;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.onboarding-desc {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+    margin-bottom: 20px;
+    font-weight: 500 !important;
+}
+
+.onboarding-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.onboard-btn-skip {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.6);
+    padding: 8px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700 !important;
+    font-size: 0.78rem;
+    transition: all 0.3s;
+}
+
+.onboard-btn-skip:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+}
+
+.onboard-btn-next {
+    background: linear-gradient(135deg, var(--purple-main), var(--purple-dark));
+    border: none;
+    color: #fff;
+    padding: 8px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700 !important;
+    font-size: 0.78rem;
+    transition: all 0.3s;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+}
+
+.onboard-btn-next:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6);
+}
+
+/* ========== RESPONSIVE: 768px (Tablets) ========== */
+@media (min-width: 481px) and (max-width: 1024px) {
+    :root {
+        --side-panel-w: 300px;
+    }
+
+    .sp-nav-btn {
+        font-size: 0.7rem;
+        padding: 8px 4px;
+    }
+
+    .label-tech {
+        font-size: 0.75rem;
+    }
+
+    .glass-input {
+        font-size: 0.95rem !important;
+    }
+
+    .neon-btn {
+        font-size: 0.85rem !important;
+        padding: 0.6rem 0.7rem !important;
+    }
+
+    .chart-small {
+        max-height: 200px;
+    }
+
+    .chart-small canvas {
+        max-height: 160px !important;
+    }
+
+    .analytics-content {
+        padding: 2.5rem 1.5rem 5rem;
+    }
+
+    .competencia-table {
+        font-size: 0.85rem;
+    }
+
+    .ai-summary-text {
+        font-size: 0.85rem;
+    }
+}
+
+/* ========== RESPONSIVE: 480px ========== */
+@media (max-width: 480px) {
+    body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .header-top {
+        padding: 6px 10px;
+        padding-top: calc(6px + env(safe-area-inset-top));
+    }
+
+    .header-name {
+        font-size: 0.95rem;
+    }
+
+    .header-welcome {
+        font-size: 0.6rem;
+    }
+
+    :root {
+        --side-panel-w: 260px;
+    }
+
+    .sp-nav-btn {
+        font-size: 0.55rem;
+        padding: 5px 2px;
+    }
+
+    .chart-small {
+        max-height: 150px;
+    }
+
+    .chart-small canvas {
+        max-height: 115px !important;
+    }
+
+    .bottom-tabs {
+        bottom: calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .analytics-content {
+        padding: 2rem 0.75rem 4rem;
+    }
+
+    .analytics-content h4 {
+        font-size: 1rem;
+    }
+
+    .btn-back-analytics {
+        top: calc(6px + env(safe-area-inset-top));
+        left: 6px;
+    }
+
+    .onboarding-card {
+        padding: 22px 18px;
+        max-width: 290px;
+    }
+
+    .onboarding-icon {
+        font-size: 2rem;
+    }
+
+    .onboarding-title {
+        font-size: 1rem;
+    }
+
+    .onboarding-desc {
+        font-size: 0.75rem;
+    }
+
+    .score-circle {
+        width: 65px;
+        height: 65px;
+    }
+
+    .stats-grid {
+        gap: 4px;
+    }
+
+    .stat-item {
+        padding: 4px;
+    }
+
+    .stat-item small {
+        font-size: 0.55rem;
+    }
+
+    .stat-item div {
+        font-size: 0.8rem !important;
+    }
+
+    .context-badge {
+        font-size: 0.55rem;
+        padding: 1px 6px;
+    }
+
+    .ai-summary-text {
+        font-size: 0.7rem;
+    }
+
+    .ai-summary-title {
+        font-size: 0.8rem;
+    }
+
+    .competencia-table {
+        font-size: 0.7rem;
+        min-width: 240px;
+    }
+
+    .competencia-table th,
+    .competencia-table td {
+        padding: 0.4rem;
+    }
+
+    .charts-grid {
+        gap: 6px;
+    }
+
+    .chart-container {
+        padding: 6px;
+    }
+
+    .chart-container h6 {
+        font-size: 0.7rem;
+    }
+
+    .login-card {
+        padding: 1.2rem;
+    }
+
+    .login-subtitle {
+        font-size: 0.8rem;
+    }
+
+    .ai-title {
+        font-size: 1.4rem;
+    }
+
+    .side-panel {
+        width: 85vw;
+    }
+
+    .side-panel-header h6 {
+        font-size: 0.75rem;
+    }
+
+    .best-point-card {
+        padding: 6px;
+    }
+
+    .best-score {
+        font-size: 0.9rem;
+    }
+
+    .best-details {
+        font-size: 0.7rem;
+    }
+
+    #smart-status {
+        font-size: 0.65rem;
+    }
+
+    .best-point-card h6 {
+        font-size: 0.7rem;
+    }
+
+    .welcome-panel {
+        padding: 1.2rem;
+    }
+
+    .welcome-title {
+        font-size: 1rem;
+    }
+
+    .form-label {
+        font-size: 0.75rem;
+    }
+
+    #welcome-nombre,
+    #welcome-edad,
+    #welcome-usuario,
+    #welcome-password {
+        font-size: 0.85rem !important;
+    }
+
+    #welcome-submit {
+        font-size: 0.8rem !important;
+    }
+}
+
+/* ========== RESPONSIVE: 360px (very small) ========== */
+@media (max-width: 360px) {
+    :root {
+        --side-panel-w: 240px;
+    }
+
+    .header-name {
+        font-size: 0.85rem;
+    }
+
+    .btn-logout {
+        font-size: 0.65rem;
+        padding: 3px 8px;
+    }
+
+    .sp-nav-btn {
+        font-size: 0.5rem;
+        padding: 4px 2px;
+    }
+
+    .side-panel-content {
+        padding: 8px;
+    }
+
+    .label-tech {
+        font-size: 0.6rem;
+    }
+
+    .glass-input {
+        font-size: 0.8rem !important;
+    }
+
+    .neon-btn {
+        font-size: 0.72rem !important;
+        padding: 0.4rem 0.5rem !important;
+    }
+
+    .score-circle {
+        width: 60px;
+        height: 60px;
+    }
+
+    .score-circle .fs-3 {
+        font-size: 1.1rem !important;
+    }
+
+    .chart-small {
+        max-height: 130px;
+    }
+
+    .chart-small canvas {
+        max-height: 100px !important;
+    }
+
+    .competencia-table {
+        font-size: 0.7rem;
+        min-width: 240px;
+    }
+
+    .competencia-table th,
+    .competencia-table td {
+        padding: 0.4rem;
+    }
+
+    .ai-summary-text {
+        font-size: 0.72rem;
+    }
+
+    .onboarding-card {
+        padding: 18px 14px;
+        max-width: 260px;
+    }
+
+    .onboarding-title {
+        font-size: 0.9rem;
+    }
+
+    .onboarding-desc {
+        font-size: 0.7rem;
+    }
+}
+
+/* ========== RESPONSIVE: 320px (very small phones) ========== */
+@media (max-width: 320px) {
+    :root {
+        --side-panel-w: 220px;
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+    .header-top {
+        padding: 4px 8px;
+    }
+
+    .header-name {
+        font-size: 0.8rem;
+    }
+
+    .header-welcome {
+        font-size: 0.55rem;
+    }
+
+    .btn-logout {
+        font-size: 0.6rem;
+        padding: 2px 6px;
+    }
+
+    .login-card {
+        width: 92%;
+        padding: 1rem;
+    }
+
+    .ai-title {
+        font-size: 1.3rem;
+    }
+
+    .login-subtitle {
+        font-size: 0.75rem;
+    }
+
+    .sp-nav-btn {
+        font-size: 0.45rem;
+        padding: 3px 1px;
+    }
+
+    .label-tech {
+        font-size: 0.55rem;
+    }
+
+    .glass-input {
+        font-size: 0.75rem !important;
+        padding: 0.35rem 0.5rem !important;
+    }
+
+    .neon-btn {
+        font-size: 0.65rem !important;
+        padding: 0.35rem 0.45rem !important;
+    }
+
+    .score-circle {
+        width: 55px;
+        height: 55px;
+    }
+
+    .score-circle .fs-3 {
+        font-size: 1rem !important;
+    }
+
+    .stats-grid {
+        gap: 3px;
+    }
+
+    .stat-item {
+        padding: 3px;
+    }
+
+    .stat-item small {
+        font-size: 0.5rem;
+    }
+
+    .stat-item div {
+        font-size: 0.75rem !important;
+    }
+
+    .context-badge {
+        font-size: 0.5rem;
+        padding: 1px 4px;
+    }
+
+    .chart-small {
+        max-height: 120px;
+    }
+
+    .chart-small canvas {
+        max-height: 90px !important;
+    }
+
+    .chart-container {
+        padding: 5px;
+    }
+
+    .chart-container h6 {
+        font-size: 0.65rem;
+    }
+
+    .competencia-table {
+        font-size: 0.65rem;
+        min-width: 220px;
+    }
+
+    .competencia-table th,
+    .competencia-table td {
+        padding: 0.3rem;
+    }
+
+    .ai-summary-text {
+        font-size: 0.65rem;
+    }
+
+    .ai-summary-title {
+        font-size: 0.75rem;
+    }
+
+    .analytics-content {
+        padding: 1.5rem 0.5rem 3.5rem;
+    }
+
+    .analytics-content h4 {
+        font-size: 0.9rem;
+    }
+
+    .side-panel {
+        width: 88vw;
+    }
+
+    .welcome-panel {
+        padding: 1rem;
+        max-width: 300px;
+    }
+
+    .welcome-title {
+        font-size: 0.9rem;
+    }
+
+    .form-label {
+        font-size: 0.7rem;
+    }
+
+    #welcome-nombre,
+    #welcome-edad,
+    #welcome-usuario,
+    #welcome-password {
+        font-size: 0.8rem !important;
+    }
+
+    #welcome-submit {
+        font-size: 0.75rem !important;
+    }
+
+    .bottom-tabs {
+        padding: 3px;
+    }
+
+    .tab-btn {
+        padding: 6px 16px;
+        font-size: 0.75rem;
+    }
+
+    .best-point-card {
+        padding: 5px;
+    }
+
+    .best-score {
+        font-size: 0.85rem;
+    }
+
+    .best-details {
+        font-size: 0.65rem;
+    }
+
+    .onboarding-card {
+        padding: 16px 12px;
+        max-width: 240px;
+    }
+
+    .onboarding-icon {
+        font-size: 1.8rem;
+    }
+
+    .onboarding-title {
+        font-size: 0.85rem;
+    }
+
+    .onboarding-desc {
+        font-size: 0.65rem;
+    }
+
+    .onboarding-btn-skip,
+    .onboarding-btn-next {
+        font-size: 0.7rem;
+        padding: 6px 14px;
+    }
+}
+
+/* ========== RESPONSIVE: Landscape mobile ========== */
+@media (max-height: 500px) and (orientation: landscape) {
+    .login-card {
+        max-width: 280px;
+        padding: 1rem;
+    }
+
+    .ai-title {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .login-subtitle {
+        font-size: 0.7rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .login-card .btn {
+        padding: 0.4rem 0.6rem !important;
+        font-size: 0.75rem !important;
+    }
+
+    .side-panel {
+        overflow-y: auto;
+    }
+
+    .side-panel-content {
+        padding: 8px;
+    }
+
+    .label-tech {
+        font-size: 0.55rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .glass-input {
+        font-size: 0.75rem !important;
+        padding: 0.35rem 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .neon-btn {
+        font-size: 0.7rem !important;
+        padding: 0.35rem 0.5rem !important;
+    }
+
+    .score-circle {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .stats-grid {
+        gap: 4px;
+    }
+
+    .stat-item {
+        padding: 3px;
+    }
+
+    .stat-item small {
+        font-size: 0.5rem;
+    }
+
+    .stat-item div {
+        font-size: 0.7rem !important;
+    }
+
+    .analytics-content {
+        padding: 1.5rem 0.5rem 3rem;
+    }
+
+    .analytics-content h4 {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .charts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .chart-small {
+        max-height: 100px;
+    }
+
+    .chart-small canvas {
+        max-height: 80px !important;
+    }
+
+    .chart-container h6 {
+        font-size: 0.6rem;
+        margin-bottom: 3px;
+    }
+
+    .competencia-table {
+        font-size: 0.65rem;
+    }
+
+    .ai-summary-section {
+        padding: 8px;
+    }
+
+    .ai-summary-title {
+        font-size: 0.7rem;
+        margin-bottom: 4px;
+    }
+
+    .ai-summary-text {
+        font-size: 0.65rem;
+    }
+
+    .onboarding-card {
+        padding: 14px 12px;
+        max-width: 260px;
+    }
+
+    .onboarding-icon {
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+    }
+
+    .onboarding-title {
+        font-size: 0.85rem;
+        margin-bottom: 4px;
+    }
+
+    .onboarding-desc {
+        font-size: 0.65rem;
+        margin-bottom: 12px;
+    }
+
+    .onboarding-step-indicator {
+        font-size: 0.6rem;
+        margin-bottom: 8px;
+    }
+}

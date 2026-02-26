@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src * blob: 'self' 'unsafe-inline' 'unsafe-eval' data: gap: content:">
+    <meta name="format-detection" content="telephone=no">
+    <title>PlaceStreet</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- PANTALLA DE LOGIN -->
+    <div id="login-screen" class="login-screen">
+        <div id="earth-canvas-login"></div>
+        <div class="login-overlay d-flex align-items-center justify-content-center">
+            <div class="login-card glass-panel-iphone text-center p-4">
+                <h1 class="ai-title mb-3">PlaceStreet</h1>
+                <p class="login-subtitle mb-4">Explora oportunidades de negocio</p>
+
+                <button class="btn btn-primary w-100 neon-btn glass-btn mb-2"
+                    onclick="authSystem.openWelcomePanel('login')">
+                    <i class="fas fa-sign-in-alt me-1"></i> INICIAR SESIÓN
+                </button>
+                <button class="btn btn-outline-light w-100 neon-btn glass-btn"
+                    onclick="authSystem.openWelcomePanel('signup')">
+                    <i class="fas fa-user-plus me-1"></i> CREAR CUENTA
+                </button>
+                <div id="login-msg" class="mt-3 small text-danger"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de registro/login -->
+    <div id="welcome-panel" class="welcome-overlay d-none">
+        <div class="welcome-backdrop" onclick="authSystem.closeWelcomePanel()"></div>
+        <div class="welcome-panel glass-panel-iphone">
+            <button type="button" class="btn-back-panel" onclick="authSystem.closeWelcomePanel()" title="Volver">
+                <i class="fas fa-arrow-left me-1"></i> Atrás</button>
+            <h3 id="welcome-title" class="welcome-title mb-4">Ayudanos a conocerte mejor</h3>
+            <form id="welcome-form" onsubmit="authSystem.submitWelcome(event)">
+                <div class="mb-3 signup-field">
+                    <label class="form-label label-tech"><i class="fas fa-user me-1"></i>Nombre</label>
+                    <input type="text" id="welcome-nombre" class="form-control glass-input" placeholder="Tu nombre"
+                        required>
+                </div>
+                <div class="mb-3 signup-field">
+                    <label class="form-label label-tech"><i class="fas fa-birthday-cake me-1"></i>Edad</label>
+                    <input type="number" id="welcome-edad" class="form-control glass-input" placeholder="Tu edad"
+                        min="18" max="120" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label label-tech"><i class="fas fa-id-badge me-1"></i>Usuario</label>
+                    <input type="text" id="welcome-usuario" class="form-control glass-input"
+                        placeholder="Nombre de usuario" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label label-tech"><i class="fas fa-lock me-1"></i>Contraseña</label>
+                    <input type="password" id="welcome-password" class="form-control glass-input"
+                        placeholder="Contraseña" required>
+                </div>
+                <div id="welcome-msg" class="small text-danger mb-2 d-none"></div>
+                <button id="welcome-submit" type="submit" class="btn btn-primary w-100 neon-btn glass-btn">
+                    <i class="fas fa-rocket me-1"></i> ACCEDER AL SISTEMA
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-container" class="d-none">
+
+        <!-- ENCABEZADO MORADO -->
+        <header id="app-header" class="app-header">
+            <div class="header-top">
+                <div class="header-greeting">
+                    <span class="header-welcome">Bienvenid@,</span>
+                    <span id="header-username" class="header-name">Usuario</span>
+                </div>
+                <button class="btn-logout" onclick="authSystem.logout()" title="Cerrar sesión">
+                    <i class="fas fa-sign-out-alt me-1"></i>Salir
+                </button>
+            </div>
+        </header>
+
+        <!-- MAPA -->
+        <div id="map"></div>
+
+        <!-- PESTAÑA FLOTANTE DERECHA -->
+        <div id="side-panel-tab" class="side-panel-tab" onclick="panelSystem.toggleSidePanel()">
+
+            <span class="tab-label">Panel</span>
+        </div>
+
+        <!-- PANEL LATERAL DERECHO -->
+        <div id="side-panel-overlay" class="side-panel-overlay d-none" onclick="panelSystem.closeSidePanel()"></div>
+        <div id="side-panel" class="side-panel">
+            <div class="side-panel-header">
+                <h6 class="m-0"><i class="fas fa-tools me-1"></i> Herramientas</h6>
+                <button class="side-panel-close" onclick="panelSystem.closeSidePanel()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Nav dentro del panel lateral -->
+            <div class="side-panel-nav">
+                <button class="sp-nav-btn active" data-panel="control" onclick="panelSystem.switchPanel('control')">
+                    <i class="fas fa-gamepad"></i> Control
+                </button>
+                <button class="sp-nav-btn" data-panel="diagnostico" onclick="panelSystem.switchPanel('diagnostico')">
+                    <i class="fas fa-stethoscope"></i> Diagnóstico
+                </button>
+                <button class="sp-nav-btn" data-panel="busqueda" onclick="panelSystem.switchPanel('busqueda')">
+                    <i class="fas fa-bullseye"></i> Oportunidad
+                </button>
+            </div>
+
+            <div class="side-panel-content">
+
+                <!-- Panel de Control -->
+                <div id="panel-control" class="sp-section active">
+                    <div class="mb-3">
+                        <label class="label-tech"><i class="fas fa-store me-1"></i>SELECCIONAR NEGOCIO</label>
+                        <select id="businessType" class="form-select glass-input mb-2"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="label-tech"><i class="fas fa-crosshairs me-1"></i>RADIO DE ESCANEO</label>
+                        <select id="radius" class="form-select glass-input">
+                            <option value="500">500 metros</option>
+                            <option value="1000" selected>1 km</option>
+                            <option value="3000">3 km</option>
+                            <option value="5000">5 km</option>
+                            <option value="10000">10 km</option>
+                        </select>
+                    </div>
+                    <button class="btn w-100 neon-btn glass-btn"
+                        style="background: var(--purple-main); border-color: var(--purple-main);"
+                        onclick="geoEngine.ejecutarAnalisis()">
+                        BUSCAR COMPETENCIA
+                    </button>
+                </div>
+
+                <!-- Panel de Diagnóstico -->
+                <div id="panel-diagnostico" class="sp-section">
+                    <div class="score-circle mx-auto mb-3 d-flex align-items-center justify-content-center">
+                        <span id="score-val" class="fs-3 fw-bold">--</span><span class="fs-5">%</span>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <small><i class="fas fa-users me-1"></i>Competencia</small>
+                            <div id="res-competencia" class="fw-bold text-danger">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <small><i class="fas fa-user-friends me-1"></i>Clientes Pot.</small>
+                            <div id="res-atractores" class="fw-bold text-success">0</div>
+                        </div>
+                    </div>
+                    <hr class="border-secondary my-2">
+                    <h6 class="small mb-1"><i class="fas fa-map-signs me-1"></i><span class="text-purple">CONTEXTO
+                            DETECTADO:</span></h6>
+                    <ul id="context-list" class="list-unstyled small text-muted"></ul>
+                </div>
+
+                <!-- Panel Buscar mejor oportunidad -->
+                <div id="panel-busqueda" class="sp-section">
+                    <div class="mb-3">
+                        <label class="label-tech"><i class="fas fa-briefcase me-1"></i>TIPO DE NEGOCIO</label>
+                        <select id="smart-businessType" class="form-select glass-input"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="label-tech"><i class="fas fa-crosshairs me-1"></i>RADIO DE BÚSQUEDA</label>
+                        <select id="presupuesto-radio" class="form-select glass-input">
+                            <option value="500">500 m</option>
+                            <option value="1000" selected>1 km</option>
+                            <option value="2000">2 km</option>
+                            <option value="5000">5 km</option>
+                        </select>
+                    </div>
+                    <button id="smart-search-btn" class="btn w-100 neon-btn glass-btn"
+                        style="background: var(--purple-main); border-color: var(--purple-main);"
+                        onclick="smartSearchEngine.buscar()">
+                        BUSCAR MEJOR OPORTUNIDAD
+                    </button>
+                    <div id="smart-status" class="mt-2 small text-center d-none"></div>
+                    <div id="best-point-summary" class="mt-3 best-point-card d-none">
+                        <h6 class="mb-1" style="font-size:0.8rem"><i class="fas fa-map-marker-alt me-1"></i> Mejor
+                            Ubicación</h6>
+                        <div id="best-point-score" class="best-score"></div>
+                        <div id="best-point-details" class="best-details small"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de pestañas inferior -->
+        <div class="bottom-tabs glass-panel-iphone">
+            <button class="tab-btn active" data-tab="mapa" onclick="tabSystem.switchTab('mapa')">
+                <i class="fas fa-map me-1"></i><span>Mapa</span>
+            </button>
+            <button class="tab-btn" data-tab="analytics" onclick="tabSystem.switchTab('analytics')">
+                <i class="fas fa-chart-pie me-1"></i><span>Análisis</span>
+            </button>
+        </div>
+
+        <!-- Hoja de análisis -->
+        <div id="analytics-sheet" class="analytics-sheet glass-panel-iphone">
+            <button type="button" class="btn-back-panel btn-back-analytics" onclick="tabSystem.switchTab('mapa')"
+                title="Volver al mapa"><i class="fas fa-arrow-left me-1"></i> Atrás</button>
+            <div class="analytics-content">
+                <h4><i class="fas fa-chart-bar me-1"></i> Análisis de la Zona</h4>
+
+                <!-- Resumen IA -->
+                <div id="ai-summary-section" class="ai-summary-section d-none">
+                    <h5 class="ai-summary-title"><i class="fas fa-brain me-1"></i> Resumen Sobre la Zona Seleccionada
+                    </h5>
+                    <div id="ai-summary-text" class="ai-summary-text"></div>
+                </div>
+
+                <div class="competencia-table-wrap">
+                    <h6 class="mb-2"><i class="fas fa-flag me-1"></i> Competencia Encontrada</h6>
+                    <table class="competencia-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Negocio</th>
+                                <th>Dist.</th>
+                                <th>Ubic.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="competencia-tbody">
+                            <tr>
+                                <td colspan="4" class="competencia-empty">Ejecuta una búsqueda para ver la competencia
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container chart-small">
+                        <h6><i class="fas fa-car me-1"></i> Tráfico e interés</h6>
+                        <canvas id="chart-trafico"></canvas>
+                    </div>
+                    <div class="chart-container chart-small">
+                        <h6><i class="fas fa-graduation-cap me-1"></i> Zona escolar</h6>
+                        <canvas id="chart-escolar"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ONBOARDING TUTORIAL -->
+    <div id="onboarding-overlay" class="onboarding-overlay d-none">
+        <div class="onboarding-backdrop"></div>
+        <div class="onboarding-card">
+            <div class="onboarding-step-indicator">
+                <span id="onboard-step-num">1</span> / <span id="onboard-step-total">5</span>
+            </div>
+            <div id="onboard-icon" class="onboarding-icon"></div>
+            <h4 id="onboard-title" class="onboarding-title"></h4>
+            <p id="onboard-desc" class="onboarding-desc"></p>
+            <div class="onboarding-actions">
+                <button id="onboard-skip" class="onboard-btn-skip" onclick="onboarding.skip()">Omitir</button>
+                <button id="onboard-next" class="onboard-btn-next" onclick="onboarding.next()">
+                    Siguiente <i class="fas fa-arrow-right ms-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
